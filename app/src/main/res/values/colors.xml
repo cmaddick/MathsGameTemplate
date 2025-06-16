@@ -7,5 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="title_blue">#2196F3</color>
+    <color name="title_blue">#1569FB</color>
+    <color name="level1_color">#68FF58</color>
+    <color name="level2_color">#FFC107</color>
+    <color name="level3_color">#EE1717</color>
 </resources>
