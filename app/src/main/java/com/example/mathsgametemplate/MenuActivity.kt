@@ -27,16 +27,19 @@ class MenuActivity : AppCompatActivity() {
         // Set button on click listeners
         level1_button.setOnClickListener() {
             val intent = Intent(this@MenuActivity, QuestionsActivity::class.java)
+            intent.putExtra("level", 1)
             startActivity(intent)
         }
 
         level2_button.setOnClickListener() {
             val intent = Intent(this@MenuActivity, QuestionsActivity::class.java)
+            intent.putExtra("level", 2)
             startActivity(intent)
         }
 
         level3_button.setOnClickListener() {
             val intent = Intent(this@MenuActivity, QuestionsActivity::class.java)
+            intent.putExtra("level", 3)
             startActivity(intent)
         }
     }

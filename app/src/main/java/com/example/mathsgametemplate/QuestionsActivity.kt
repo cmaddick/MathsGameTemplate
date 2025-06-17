@@ -46,6 +46,7 @@ class QuestionsActivity : AppCompatActivity() {
         // popup if successful
 
         // TODO: Implement a timer for level 1 and 2, with different time limits
+        // The current level is stored in intent.getIntExtra("level")
 
     }
 }
