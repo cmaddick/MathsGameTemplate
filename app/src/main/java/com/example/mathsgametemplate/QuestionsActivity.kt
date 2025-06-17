@@ -32,6 +32,9 @@ class QuestionsActivity : AppCompatActivity() {
         val q3_answer = findViewById<EditText>(R.id.txtAnswerQ3)
         val q4_answer = findViewById<EditText>(R.id.txtAnswerQ4)
 
+        // Timer box
+        val timer_text = findViewById<TextView>(R.id.txtTimer)
+
         // Generate questions
         val question_list: List<Question> = listOf(Question.create(Operator.ADD), Question.create(Operator.DIVIDE),
             Question.create(Operator.MULTIPLY), Question.create(Operator.SUBTRACT))
@@ -45,8 +48,13 @@ class QuestionsActivity : AppCompatActivity() {
         // TODO: For the list of questions, check if the answers are correct, and show as success
         // popup if successful
 
-        // TODO: Implement a timer for level 1 and 2, with different time limits
+        // TODO: Implement a timer for level 2 and 3, with different time limits
         // The current level is stored in intent.getIntExtra("level")
+
+        // Check to see if wer are on level 2 or 3
+        if (intent.getIntExtra("level", 1) == 2 || intent.getIntExtra("level", 1) == 3) {
+            // TODO: Enable the timer - your timer code goes here
+        }
 
     }
 }
