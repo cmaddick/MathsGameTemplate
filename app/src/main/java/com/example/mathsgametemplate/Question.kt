@@ -23,10 +23,12 @@ class Question(var left: Int, var right: Int, var answer: Int, var operator: Ope
         }
     }
 
+    // Get string representation for user display
     override fun toString(): String {
         return "${this.left} ${this.getOperatorStr()} ${this.right}"
     }
 
+    // Get the chosen operator, as a string
     fun getOperatorStr(): String {
         when (this.operator) {
             Operator.MULTIPLY -> return "*"

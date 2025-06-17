@@ -42,5 +42,10 @@ class QuestionsActivity : AppCompatActivity() {
         q3_text.setText(question_list[2].toString())
         q4_text.setText(question_list[3].toString())
 
+        // TODO: For the list of questions, check if the answers are correct, and show as success
+        // popup if successful
+
+        // TODO: Implement a timer for level 1 and 2, with different time limits
+
     }
 }
