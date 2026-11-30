@@ -25,11 +25,10 @@ class Question(var left: Int, var right: Int, var answer: Int, var operator: Ope
                     answer = left - right
                 }
                 Operator.DIVIDE -> {
-                    // Work backwards from the answer so the division is always exact.
+                    // Pick a divisor that divides left exactly, so there is no remainder.
                     // The divisor is never 0, which avoids a divide-by-zero crash.
-                    right = (1..12).random()
-                    answer = (0..12).random()
-                    left = right * answer
+                    right = (1..12).filter { left % it == 0 }.random()
+                    answer = left / right
                 }
             }
 
