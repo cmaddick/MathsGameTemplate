@@ -14,6 +14,33 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.mathsgametemplate.MenuActivity
 
 class QuestionsActivity : AppCompatActivity() {
+    // The timer (only used on levels 2 and 3), kept so it can be cancelled
+    private var timer: CountDownTimer? = null
+
+    // Stops the quiz being finished twice (e.g. submit pressed as the timer runs out)
+    private var finished = false
+
+    // Mark the answers and show the results page
+    private fun finishQuiz(question_list: List<Question>, answer_boxes: List<EditText>) {
+        if (finished) return
+        finished = true
+        timer?.cancel()
+
+        val answers = answer_boxes.map { it.text.toString() }
+        val score = Score.countCorrect(question_list, answers)
+
+        val intent = Intent(this@QuestionsActivity, ResultsActivity::class.java)
+        intent.putExtra("score", score)
+        intent.putExtra("total", question_list.size)
+        startActivity(intent)
+        finish()
+    }
+
+    override fun onDestroy() {
+        timer?.cancel()
+        super.onDestroy()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -53,18 +80,11 @@ class QuestionsActivity : AppCompatActivity() {
         q3_text.setText(question_list[2].toString())
         q4_text.setText(question_list[3].toString())
 
-        // TODO: For the list of questions, check if the answers are correct, and show as success
-        // popup if successful
+        val answer_boxes = listOf(q1_answer, q2_answer, q3_answer, q4_answer)
 
+        // Score the answers (1 point each) and go to the results page
         submit_button.setOnClickListener {
-            if (q1_answer.text.toString().toInt() == question_list[0].answer &&
-                q2_answer.text.toString().toInt() == question_list[1].answer &&
-                q3_answer.text.toString().toInt() == question_list[2].answer &&
-                q4_answer.text.toString().toInt() == question_list[3].answer) {
-
-                val intent = Intent(this@QuestionsActivity, MenuActivity::class.java)
-                startActivity(intent)
-            }
+            finishQuiz(question_list, answer_boxes)
         }
 
 
@@ -87,7 +107,7 @@ class QuestionsActivity : AppCompatActivity() {
                 time_limit = 10000L
             }
 
-            val timer = object: CountDownTimer(time_limit, 1000){
+            timer = object: CountDownTimer(time_limit, 1000){
                 override fun onTick(millisUntilFinished: Long) {
                     timer_text.setText("Seconds remaining: " + millisUntilFinished / 1000)
 
@@ -98,12 +118,12 @@ class QuestionsActivity : AppCompatActivity() {
 
                 override fun onFinish() {
                     timer_text.setText("You ran out of time!")
-                    val intent = Intent(this@QuestionsActivity, MenuActivity::class.java)
-                    startActivity(intent)
+                    // Score whatever has been answered so far
+                    finishQuiz(question_list, answer_boxes)
                 }
             }
 
-            timer.start()
+            timer?.start()
         }
 
     }
