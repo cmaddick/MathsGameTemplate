@@ -19,6 +19,17 @@ class QuestionTest {
     }
 
     @Test
+    fun questionNumbersAreBetween0And12() {
+        for (operator in Operator.entries) {
+            repeat(repeats) {
+                val q = Question.create(operator)
+                assertTrue("Left out of range: $q", q.left in 0..12)
+                assertTrue("Right out of range: $q", q.right in 0..12)
+            }
+        }
+    }
+
+    @Test
     fun subtractAnswerIsCorrect() {
         repeat(repeats) {
             val q = Question.create(Operator.SUBTRACT)
