@@ -7,60 +7,62 @@
     android:layout_height="match_parent"
     tools:context=".MenuActivity">
 
+    <!-- The title and the three buttons form one vertical chain, packed together and
+         centred on the screen, so the gaps between them stay the same on every screen size. -->
+
     <TextView
         android:id="@+id/txtMenuTItle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
         android:text="@string/menu_title"
         android:textAlignment="center"
         android:textColor="@color/title_blue"
         android:textSize="34sp"
         android:textStyle="bold"
+        app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toTopOf="@+id/btnLevel1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
 
     <Button
         android:id="@+id/btnLevel1"
         android:layout_width="270dp"
         android:layout_height="101dp"
-        android:layout_marginBottom="68dp"
+        android:layout_marginTop="48dp"
         android:backgroundTint="@color/level1_color"
         android:text="@string/level_1_button"
         android:textSize="34sp"
         app:layout_constraintBottom_toTopOf="@+id/btnLevel2"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintTop_toBottomOf="@+id/txtMenuTItle" />
 
     <Button
         android:id="@+id/btnLevel2"
         android:layout_width="270dp"
         android:layout_height="101dp"
+        android:layout_marginTop="32dp"
         android:backgroundTint="@color/level2_color"
         android:text="@string/level_2_button"
         android:textSize="34sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnLevel3"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.534" />
+        app:layout_constraintTop_toBottomOf="@+id/btnLevel1" />
 
     <Button
         android:id="@+id/btnLevel3"
         android:layout_width="270dp"
         android:layout_height="101dp"
+        android:layout_marginTop="32dp"
         android:backgroundTint="@color/level3_color"
         android:text="@string/level_3_button"
         android:textSize="34sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.79" />
+        app:layout_constraintTop_toBottomOf="@+id/btnLevel2" />
 </androidx.constraintlayout.widget.ConstraintLayout>
